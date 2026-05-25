@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список завдань</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">🐾 Cat&Task App</a>
+        <div class="nav-links">
+            <a href="cats.html" class="nav-btn">Котики</a>
+            <a href="tasks.html" class="nav-btn active">Завдання</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1 class="page-title">Мій список завдань 📋</h1>
+        
+        <div class="tasks-wrapper">
+            <ul class="task-list">
+                <li class="task-item completed" onclick="toggleTask(this)">
+                    <span class="task-text">Купити молока</span>
+                    <span class="task-status">✔</span>
+                </li>
+                <li class="task-item completed" onclick="toggleTask(this)">
+                    <span class="task-text">Купити хліба</span>
+                    <span class="task-status">✔</span>
+                </li>
+                <li class="task-item" onclick="toggleTask(this)">
+                    <span class="task-text">Купити яєць</span>
+                    <span class="task-status"></span>
+                </li>
+                <li class="task-item" onclick="toggleTask(this)">
+                    <span class="task-text">Виконати домашнє завдання</span>
+                    <span class="task-status"></span>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <script>
+        function toggleTask(element) {
+            element.classList.toggle('completed');
+            const statusSpan = element.querySelector('.task-status');
+            if (element.classList.contains('completed')) {
+                statusSpan.textContent = '✔';
+            } else {
+                statusSpan.textContent = '';
+            }
+        }
+    </script>
+</body>
+</html>
